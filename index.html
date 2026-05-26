@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Anime Era</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink-hot: #ff1f7a;
+  --pink-bright: #ff3d8b;
+  --pink-rose: #ff6ba3;
+  --pink-blush: #ffb3cc;
+  --pink-pastel: #ffd5e5;
+  --pink-cream: #fff0f5;
+  --mauve: #9c3669;
+  --mauve-deep: #5e1f43;
+  --mauve-dark: #3d0f2a;
+  --ink: #2a0818;
+  --font-display: 'Fraunces', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'DM Mono', monospace;
+  --max-w: 1200px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--pink-cream);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.app { min-height: 100vh; position: relative; }
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; animation: float 14s ease-in-out infinite; }
+.bg-blob-1 { width: 600px; height: 600px; background: var(--pink-bright); top: -100px; left: -150px; }
+.bg-blob-2 { width: 500px; height: 500px; background: var(--pink-blush); bottom: -100px; right: -100px; animation-delay: -4s; }
+.bg-blob-3 { width: 400px; height: 400px; background: var(--mauve); top: 40%; right: 30%; opacity: 0.25; animation-delay: -8s; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 40px) scale(0.95); }
+}
+.screen { max-width: var(--max-w); margin: 0 auto; padding: 48px 32px 64px; min-height: 100vh; position: relative; }
+.hidden { display: none !important; }
+
+/* Intro */
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 80px; }
+.intro-jp { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.4em; color: var(--mauve); margin-bottom: 32px; text-transform: uppercase; animation: fadeIn 0.8s ease-out; }
+.intro-title { font-family: var(--font-display); font-weight: 900; font-size: clamp(64px, 14vw, 180px); line-height: 0.85; letter-spacing: -0.04em; display: flex; flex-direction: column; align-items: center; animation: fadeIn 1s ease-out; }
+.intro-title .line-1 { color: var(--mauve-dark); font-style: italic; font-weight: 400; }
+.intro-title .line-2 { color: var(--pink-hot); font-weight: 900; margin-top: -0.05em; position: relative; }
+.intro-title .line-2::after { content: ''; position: absolute; bottom: 0.05em; left: -10%; right: -10%; height: 0.2em; background: var(--pink-bright); z-index: -1; opacity: 0.3; transform: rotate(-1deg); }
+.intro-tag { font-family: var(--font-serif); font-size: clamp(16px, 2vw, 20px); color: var(--mauve-deep); margin: 40px 0 48px; line-height: 1.6; font-style: italic; max-width: 480px; animation: fadeIn 1.2s ease-out; }
+.intro-decor { margin-top: 60px; display: flex; gap: 16px; font-size: 24px; color: var(--pink-bright); animation: fadeIn 1.4s ease-out; }
+.intro-decor span:nth-child(2) { color: var(--mauve); transform: scale(0.7); }
+
+/* Buttons */
+.btn-primary { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; padding: 18px 36px; background: var(--mauve-dark); color: var(--pink-cream); border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; position: relative; overflow: hidden; transition: all 0.3s ease; animation: fadeIn 1.2s ease-out; }
+.btn-primary::before { content: ''; position: absolute; inset: 0; background: var(--pink-hot); transform: translateY(100%); transition: transform 0.3s ease; z-index: 0; }
+.btn-primary > * { position: relative; z-index: 1; }
+.btn-primary:hover:not(:disabled)::before { transform: translateY(0); }
+.btn-primary:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--mauve-dark); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary .arrow { transition: transform 0.3s ease; }
+.btn-primary:hover:not(:disabled) .arrow { transform: translateX(4px); }
+.btn-secondary { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; padding: 14px 24px; background: transparent; color: var(--mauve-dark); border: 2px solid var(--mauve-dark); cursor: pointer; transition: all 0.2s ease; margin-top: 16px; width: 100%; }
+.btn-secondary:hover { background: var(--mauve-dark); color: var(--pink-cream); }
+.btn-ghost { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; background: transparent; border: none; color: var(--mauve-deep); cursor: pointer; padding: 8px 16px; transition: all 0.2s ease; }
+.btn-ghost:hover { color: var(--pink-hot); }
+
+/* Form */
+.form-screen { display: flex; align-items: center; justify-content: center; }
+.form-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 61, 139, 0.2); padding: 56px 48px; max-width: 520px; width: 100%; box-shadow: 0 20px 60px -20px rgba(94, 31, 67, 0.3); animation: slideUp 0.6s ease-out; }
+.form-header, .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
+.section-header { margin-bottom: 32px; }
+.step-num { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3em; color: var(--pink-hot); }
+.form-header h2, .section-header h2 { font-family: var(--font-display); font-size: 36px; font-weight: 600; font-style: italic; color: var(--mauve-dark); letter-spacing: -0.02em; }
+.field { display: block; margin-bottom: 28px; }
+.field-label { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mauve); margin-bottom: 10px; }
+.field-input { width: 100%; font-family: var(--font-display); font-size: 24px; font-weight: 500; padding: 12px 0; border: none; border-bottom: 2px solid var(--pink-blush); background: transparent; color: var(--mauve-dark); outline: none; transition: border-color 0.2s ease; }
+.field-input:focus { border-bottom-color: var(--pink-hot); }
+select.field-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
+.select-wrap { position: relative; }
+.select-wrap::after { content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--pink-hot); font-size: 14px; }
+
+/* Result */
+.result-screen { padding-top: 32px; }
+.result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+.result-meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.15em; color: var(--mauve-deep); text-transform: uppercase; }
+.result-meta .dot { margin: 0 10px; color: var(--pink-hot); }
+.result-hero { text-align: center; margin-bottom: 64px; animation: fadeIn 0.6s ease-out; }
+.result-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--pink-hot); margin-bottom: 16px; }
+.result-decade { font-family: var(--font-display); font-size: clamp(80px, 15vw, 200px); font-weight: 900; font-style: italic; line-height: 0.9; color: var(--mauve-dark); letter-spacing: -0.04em; position: relative; display: inline-block; }
+.result-decade::before { content: '♡'; position: absolute; font-size: 0.2em; color: var(--pink-hot); top: 0; right: -0.3em; font-style: normal; animation: pulse 2s ease-in-out infinite; }
+.result-sub { margin-top: 24px; font-family: var(--font-serif); font-size: 18px; font-style: italic; color: var(--mauve-deep); }
+
+/* Anime grid */
+.anime-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-bottom: 96px; }
+.anime-card { display: flex; gap: 20px; padding: 24px; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px); border-left: 4px solid var(--pink-hot); transition: all 0.3s ease; animation: slideUp 0.5s ease-out backwards; }
+.anime-card:hover { background: rgba(255, 255, 255, 0.9); transform: translateX(4px); border-left-color: var(--mauve-dark); }
+.anime-card:nth-child(3n+2) { border-left-color: var(--mauve); }
+.anime-card:nth-child(3n+3) { border-left-color: var(--pink-rose); }
+.anime-rank { font-family: var(--font-display); font-size: 48px; font-weight: 900; font-style: italic; color: var(--pink-blush); line-height: 1; min-width: 60px; }
+.anime-body { flex: 1; min-width: 0; }
+.anime-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--mauve-dark); margin-bottom: 4px; line-height: 1.2; }
+.anime-jp { font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--mauve); margin-bottom: 12px; }
+.anime-meta { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--mauve-deep); letter-spacing: 0.1em; }
+.anime-meta .dot { color: var(--pink-hot); }
+.hearts { display: inline-flex; gap: 1px; }
+.heart { color: var(--pink-blush); font-size: 11px; }
+.heart.filled { color: var(--pink-hot); }
+
+/* Avatar */
+.avatar-section { margin-bottom: 80px; }
+.avatar-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.avatar-display { position: relative; background: linear-gradient(135deg, var(--pink-pastel) 0%, var(--pink-blush) 100%); padding: 32px; position: sticky; top: 24px; box-shadow: 0 20px 60px -20px rgba(94, 31, 67, 0.3); }
+.avatar-svg { width: 100%; height: auto; max-width: 400px; display: block; margin: 0 auto; }
+.avatar-frame-deco { position: absolute; top: 16px; right: 20px; color: var(--pink-hot); font-size: 28px; animation: pulse 2s ease-in-out infinite; }
+.avatar-controls { display: flex; flex-direction: column; gap: 24px; }
+.control-group { border-bottom: 1px solid rgba(156, 54, 105, 0.15); padding-bottom: 20px; }
+.control-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mauve); margin-bottom: 12px; }
+.control-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; padding: 8px 14px; background: transparent; color: var(--mauve-deep); border: 1px solid var(--pink-blush); cursor: pointer; transition: all 0.2s ease; text-transform: lowercase; }
+.chip:hover { border-color: var(--pink-hot); color: var(--pink-hot); }
+.chip-active { background: var(--mauve-dark); color: var(--pink-cream); border-color: var(--mauve-dark); }
+.swatch { width: 36px; height: 36px; border: 2px solid transparent; border-radius: 50%; cursor: pointer; transition: all 0.2s ease; }
+.swatch:hover { transform: scale(1.1); }
+.swatch-active { border-color: var(--mauve-dark); transform: scale(1.15); box-shadow: 0 0 0 2px var(--pink-cream), 0 0 0 4px var(--mauve-dark); }
+
+.footer { text-align: center; padding: 32px 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mauve); border-top: 1px solid rgba(156, 54, 105, 0.15); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.7; } }
+
+@media (max-width: 768px) {
+  .screen { padding: 32px 20px 48px; }
+  .form-card { padding: 40px 28px; }
+  .avatar-layout { grid-template-columns: 1fr; gap: 40px; }
+  .avatar-display { position: static; max-width: 320px; margin: 0 auto; }
+  .anime-grid { grid-template-columns: 1fr; }
+  .result-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .intro-decor { margin-top: 40px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bg">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+  </div>
+
+  <main id="screen-intro" class="screen intro">
+    <div class="intro-jp">あなたの世代</div>
+    <h1 class="intro-title"><span class="line-1">Your Anime</span><span class="line-2">Era</span></h1>
+    <p class="intro-tag">Tell us when & where you grew up.<br>We'll show you the anime of your generation —<br>then you build your pink-toned avatar.</p>
+    <button class="btn-primary" id="btn-begin">Begin <span class="arrow">→</span></button>
+    <div class="intro-decor"><span>♡</span><span>✦</span><span>♡</span></div>
+  </main>
+
+  <main id="screen-form" class="screen form-screen hidden">
+    <div class="form-card">
+      <div class="form-header"><span class="step-num">01</span><h2>Who are you?</h2></div>
+      <form id="form-main">
+        <label class="field">
+          <span class="field-label">Birth year</span>
+          <input type="number" inputmode="numeric" min="1960" max="2026" placeholder="e.g. 1995" id="input-year" class="field-input">
+        </label>
+        <label class="field">
+          <span class="field-label">Country</span>
+          <div class="select-wrap">
+            <select id="input-country" class="field-input">
+              <option value="">— Select your country —</option>
+            </select>
+          </div>
+        </label>
+        <button type="submit" class="btn-primary" id="btn-submit" disabled>Reveal my era <span class="arrow">→</span></button>
+      </form>
+    </div>
+  </main>
+
+  <main id="screen-result" class="screen result-screen hidden">
+    <header class="result-header">
+      <button class="btn-ghost" id="btn-back">← back</button>
+      <div class="result-meta" id="result-meta"></div>
+    </header>
+    <section class="result-hero">
+      <div class="result-label">Your anime era</div>
+      <h2 class="result-decade" id="result-decade"></h2>
+      <p class="result-sub" id="result-sub"></p>
+    </section>
+    <section class="anime-grid" id="anime-grid"></section>
+    <section class="avatar-section">
+      <div class="section-header"><span class="step-num">02</span><h2>Build your avatar</h2></div>
+      <div class="avatar-layout">
+        <div class="avatar-display">
+          <div id="avatar-container"></div>
+          <div class="avatar-frame-deco">♡</div>
+        </div>
+        <div class="avatar-controls" id="avatar-controls"></div>
+      </div>
+    </section>
+    <footer class="footer"><span>made with ♡ in pink</span></footer>
+  </main>
+</div>
+
+<script>
+// ============== Data ==============
+const PINK = {
+  hot: '#ff1f7a', bright: '#ff3d8b', rose: '#ff6ba3',
+  blush: '#ffb3cc', pastel: '#ffd5e5', cream: '#fff0f5',
+  mauve: '#9c3669', deepMauve: '#5e1f43', darkMauve: '#3d0f2a',
+};
+
+const COUNTRIES = [
+  {name:'Argentina',flag:'🇦🇷',region:'latam'},{name:'Mexico',flag:'🇲🇽',region:'latam'},
+  {name:'Brazil',flag:'🇧🇷',region:'latam'},{name:'Chile',flag:'🇨🇱',region:'latam'},
+  {name:'Colombia',flag:'🇨🇴',region:'latam'},{name:'Peru',flag:'🇵🇪',region:'latam'},
+  {name:'Uruguay',flag:'🇺🇾',region:'latam'},{name:'Venezuela',flag:'🇻🇪',region:'latam'},
+  {name:'Ecuador',flag:'🇪🇨',region:'latam'},{name:'Bolivia',flag:'🇧🇴',region:'latam'},
+  {name:'Paraguay',flag:'🇵🇾',region:'latam'},
+  {name:'United States',flag:'🇺🇸',region:'en'},{name:'United Kingdom',flag:'🇬🇧',region:'en'},
+  {name:'Canada',flag:'🇨🇦',region:'en'},{name:'Australia',flag:'🇦🇺',region:'en'},
+  {name:'New Zealand',flag:'🇳🇿',region:'en'},{name:'Ireland',flag:'🇮🇪',region:'en'},
+  {name:'Spain',flag:'🇪🇸',region:'eu'},{name:'Italy',flag:'🇮🇹',region:'eu'},
+  {name:'France',flag:'🇫🇷',region:'eu'},{name:'Germany',flag:'🇩🇪',region:'eu'},
+  {name:'Portugal',flag:'🇵🇹',region:'eu'},{name:'Netherlands',flag:'🇳🇱',region:'eu'},
+  {name:'Poland',flag:'🇵🇱',region:'eu'},
+  {name:'Japan',flag:'🇯🇵',region:'jp'},{name:'South Korea',flag:'🇰🇷',region:'asia'},
+  {name:'China',flag:'🇨🇳',region:'asia'},{name:'Philippines',flag:'🇵🇭',region:'asia'},
+  {name:'Indonesia',flag:'🇮🇩',region:'asia'},{name:'Thailand',flag:'🇹🇭',region:'asia'},
+  {name:'India',flag:'🇮🇳',region:'asia'},{name:'Vietnam',flag:'🇻🇳',region:'asia'},
+  {name:'Kazakhstan',flag:'🇰🇿',region:'asia'},
+];
+
+const ANIME = [
+  {title:'Mazinger Z',jp:'マジンガーZ',year:1972,decade:70,regions:{jp:10,latam:10,en:4,eu:8,asia:8,world:7}},
+  {title:'Heidi, Girl of the Alps',jp:'アルプスの少女ハイジ',year:1974,decade:70,regions:{jp:9,latam:9,en:3,eu:10,asia:6,world:7}},
+  {title:'Mobile Suit Gundam',jp:'機動戦士ガンダム',year:1979,decade:70,regions:{jp:10,latam:6,en:7,eu:6,asia:8,world:8}},
+  {title:'Lupin the Third',jp:'ルパン三世',year:1971,decade:70,regions:{jp:10,latam:8,en:6,eu:9,asia:7,world:8}},
+  {title:'Captain Future',jp:'キャプテン・フューチャー',year:1978,decade:70,regions:{jp:8,latam:6,en:3,eu:9,asia:5,world:6}},
+  {title:'Dragon Ball',jp:'ドラゴンボール',year:1986,decade:80,regions:{jp:10,latam:10,en:8,eu:10,asia:10,world:10}},
+  {title:'Saint Seiya',jp:'聖闘士星矢',year:1986,decade:80,regions:{jp:9,latam:10,en:4,eu:9,asia:7,world:8}},
+  {title:'Captain Tsubasa',jp:'キャプテン翼',year:1983,decade:80,regions:{jp:9,latam:10,en:4,eu:10,asia:8,world:8}},
+  {title:'Akira',jp:'AKIRA',year:1988,decade:80,regions:{jp:10,latam:7,en:9,eu:9,asia:8,world:9}},
+  {title:'My Neighbor Totoro',jp:'となりのトトロ',year:1988,decade:80,regions:{jp:10,latam:8,en:9,eu:9,asia:9,world:10}},
+  {title:'Ranma ½',jp:'らんま½',year:1989,decade:80,regions:{jp:9,latam:9,en:7,eu:8,asia:8,world:8}},
+  {title:'Maison Ikkoku',jp:'めぞん一刻',year:1986,decade:80,regions:{jp:9,latam:6,en:5,eu:7,asia:7,world:6}},
+  {title:'Sailor Moon',jp:'美少女戦士セーラームーン',year:1992,decade:90,regions:{jp:10,latam:10,en:9,eu:10,asia:10,world:10}},
+  {title:'Neon Genesis Evangelion',jp:'新世紀エヴァンゲリオン',year:1995,decade:90,regions:{jp:10,latam:9,en:9,eu:9,asia:9,world:10}},
+  {title:'Cowboy Bebop',jp:'カウボーイビバップ',year:1998,decade:90,regions:{jp:9,latam:8,en:10,eu:9,asia:8,world:10}},
+  {title:'Pokémon',jp:'ポケットモンスター',year:1997,decade:90,regions:{jp:10,latam:10,en:10,eu:10,asia:10,world:10}},
+  {title:'Dragon Ball Z',jp:'ドラゴンボールZ',year:1989,decade:90,regions:{jp:10,latam:10,en:10,eu:10,asia:10,world:10}},
+  {title:'Yu Yu Hakusho',jp:'幽☆遊☆白書',year:1992,decade:90,regions:{jp:10,latam:10,en:7,eu:8,asia:8,world:8}},
+  {title:'Slam Dunk',jp:'スラムダンク',year:1993,decade:90,regions:{jp:10,latam:8,en:5,eu:7,asia:10,world:8}},
+  {title:'Card Captor Sakura',jp:'カードキャプターさくら',year:1998,decade:90,regions:{jp:10,latam:9,en:7,eu:8,asia:9,world:8}},
+  {title:'Princess Mononoke',jp:'もののけ姫',year:1997,decade:90,regions:{jp:10,latam:7,en:9,eu:9,asia:8,world:9}},
+  {title:'Rurouni Kenshin',jp:'るろうに剣心',year:1996,decade:90,regions:{jp:10,latam:9,en:7,eu:7,asia:9,world:8}},
+  {title:'Naruto',jp:'ナルト',year:2002,decade:0,regions:{jp:10,latam:10,en:10,eu:10,asia:10,world:10}},
+  {title:'Bleach',jp:'ブリーチ',year:2004,decade:0,regions:{jp:10,latam:9,en:9,eu:9,asia:9,world:9}},
+  {title:'Fullmetal Alchemist',jp:'鋼の錬金術師',year:2003,decade:0,regions:{jp:10,latam:9,en:10,eu:10,asia:9,world:10}},
+  {title:'Death Note',jp:'デスノート',year:2006,decade:0,regions:{jp:10,latam:9,en:10,eu:10,asia:10,world:10}},
+  {title:'One Piece',jp:'ワンピース',year:1999,decade:0,regions:{jp:10,latam:10,en:9,eu:10,asia:10,world:10}},
+  {title:'Spirited Away',jp:'千と千尋の神隠し',year:2001,decade:0,regions:{jp:10,latam:9,en:10,eu:10,asia:10,world:10}},
+  {title:'Inuyasha',jp:'犬夜叉',year:2000,decade:0,regions:{jp:9,latam:10,en:8,eu:8,asia:8,world:9}},
+  {title:'Code Geass',jp:'コードギアス',year:2006,decade:0,regions:{jp:10,latam:8,en:9,eu:9,asia:9,world:9}},
+  {title:'Haruhi Suzumiya',jp:'涼宮ハルヒの憂鬱',year:2006,decade:0,regions:{jp:10,latam:7,en:8,eu:7,asia:8,world:8}},
+  {title:'Shaman King',jp:'シャーマンキング',year:2001,decade:0,regions:{jp:8,latam:9,en:6,eu:7,asia:7,world:7}},
+  {title:'Attack on Titan',jp:'進撃の巨人',year:2013,decade:10,regions:{jp:10,latam:10,en:10,eu:10,asia:10,world:10}},
+  {title:'My Hero Academia',jp:'僕のヒーローアカデミア',year:2016,decade:10,regions:{jp:10,latam:10,en:10,eu:10,asia:9,world:10}},
+  {title:'Demon Slayer',jp:'鬼滅の刃',year:2019,decade:10,regions:{jp:10,latam:10,en:10,eu:10,asia:10,world:10}},
+  {title:'One Punch Man',jp:'ワンパンマン',year:2015,decade:10,regions:{jp:10,latam:9,en:10,eu:9,asia:9,world:10}},
+  {title:'Sword Art Online',jp:'ソードアート・オンライン',year:2012,decade:10,regions:{jp:10,latam:9,en:10,eu:9,asia:10,world:10}},
+  {title:'Tokyo Ghoul',jp:'東京喰種',year:2014,decade:10,regions:{jp:9,latam:9,en:9,eu:9,asia:9,world:9}},
+  {title:'Your Name',jp:'君の名は。',year:2016,decade:10,regions:{jp:10,latam:9,en:10,eu:10,asia:10,world:10}},
+  {title:'Hunter x Hunter (2011)',jp:'ハンター×ハンター',year:2011,decade:10,regions:{jp:10,latam:9,en:9,eu:8,asia:9,world:9}},
+  {title:'Mob Psycho 100',jp:'モブサイコ100',year:2016,decade:10,regions:{jp:9,latam:7,en:9,eu:8,asia:8,world:8}},
+  {title:'Steins;Gate',jp:'シュタインズ・ゲート',year:2011,decade:10,regions:{jp:10,latam:8,en:9,eu:8,asia:9,world:9}},
+  {title:'Jujutsu Kaisen',jp:'呪術廻戦',year:2020,decade:20,regions:{jp:10,latam:10,en:10,eu:10,asia:10,world:10}},
+  {title:'Chainsaw Man',jp:'チェンソーマン',year:2022,decade:20,regions:{jp:10,latam:10,en:10,eu:10,asia:9,world:10}},
+  {title:'Spy x Family',jp:'SPY×FAMILY',year:2022,decade:20,regions:{jp:10,latam:9,en:10,eu:9,asia:10,world:10}},
+  {title:'Frieren',jp:'葬送のフリーレン',year:2023,decade:20,regions:{jp:10,latam:9,en:10,eu:9,asia:9,world:10}},
+  {title:'Solo Leveling',jp:'俺だけレベルアップな件',year:2024,decade:20,regions:{jp:9,latam:9,en:9,eu:8,asia:10,world:9}},
+  {title:'Oshi no Ko',jp:'推しの子',year:2023,decade:20,regions:{jp:10,latam:8,en:9,eu:8,asia:9,world:9}},
+];
+
+function getDecade(birthYear) {
+  const mid = birthYear + 12;
+  if (mid < 1980) return 70;
+  if (mid < 1990) return 80;
+  if (mid < 2000) return 90;
+  if (mid < 2010) return 0;
+  if (mid < 2020) return 10;
+  return 20;
+}
+function decadeLabel(d) {
+  return ({70:'1970s',80:'1980s',90:'1990s',0:'2000s',10:'2010s',20:'2020s'})[d] || '?';
+}
+
+// ============== Avatar SVG generator ==============
+function shade(hex, percent) {
+  const num = parseInt(hex.replace('#', ''), 16);
+  const amt = Math.round(2.55 * percent);
+  const R = Math.max(0, Math.min(255, (num >> 16) + amt));
+  const G = Math.max(0, Math.min(255, ((num >> 8) & 0xff) + amt));
+  const B = Math.max(0, Math.min(255, (num & 0xff) + amt));
+  return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+}
+
+function backHair(style) {
+  switch (style) {
+    case 'long': return '<path d="M 50 90 Q 40 160 60 200 L 140 200 Q 160 160 150 90 Q 140 50 100 50 Q 60 50 50 90 Z" fill="url(#hair-grad)" />';
+    case 'twintails': return '<ellipse cx="48" cy="140" rx="14" ry="40" fill="url(#hair-grad)" /><ellipse cx="152" cy="140" rx="14" ry="40" fill="url(#hair-grad)" />';
+    case 'ponytail': return '<path d="M 130 80 Q 175 110 165 180 Q 155 200 145 195 Q 150 140 130 100 Z" fill="url(#hair-grad)" />';
+    case 'bun': return '<circle cx="100" cy="48" r="22" fill="url(#hair-grad)" />';
+    default: return '';
+  }
+}
+function frontHair(style) {
+  const paths = {
+    short: 'M 60 80 Q 65 55 100 52 Q 135 55 140 80 Q 140 65 120 60 Q 110 75 100 68 Q 90 75 80 60 Q 60 65 60 80 Z',
+    bob: 'M 56 80 Q 58 50 100 50 Q 142 50 144 80 Q 144 115 138 130 L 142 130 Q 148 100 144 78 Q 138 55 100 55 Q 62 55 56 78 Q 52 100 58 130 L 62 130 Q 56 115 56 80 Z',
+    long: 'M 56 78 Q 60 50 100 50 Q 140 50 144 78 Q 145 90 142 95 Q 130 70 118 72 Q 110 88 100 80 Q 92 90 82 72 Q 70 70 58 95 Q 55 90 56 78 Z',
+    twintails: 'M 56 78 Q 60 50 100 50 Q 140 50 144 78 Q 144 88 140 92 Q 125 70 115 75 Q 108 85 100 78 Q 92 85 85 75 Q 75 70 60 92 Q 56 88 56 78 Z',
+    bun: 'M 60 80 Q 65 60 100 58 Q 135 60 140 80 Q 138 70 120 68 Q 110 78 100 72 Q 90 78 80 68 Q 62 70 60 80 Z',
+    ponytail: 'M 60 80 Q 65 55 100 52 Q 138 55 142 82 Q 136 65 118 64 Q 108 78 100 70 Q 92 78 82 64 Q 64 65 60 80 Z',
+  };
+  return paths[style] ? `<path d="${paths[style]}" fill="url(#hair-grad)" />` : '';
+}
+function eyes(style) {
+  const eyeBase = (cx) => `<ellipse cx="${cx}" cy="100" rx="9" ry="11" fill="${PINK.darkMauve}" />`;
+  switch (style) {
+    case 'stars':
+      return eyeBase(80) + eyeBase(120) + star(80,100) + star(120,100) +
+        '<circle cx="83" cy="96" r="1.5" fill="white" /><circle cx="123" cy="96" r="1.5" fill="white" />';
+    case 'sparkle':
+      return eyeBase(80) + eyeBase(120) +
+        '<circle cx="83" cy="96" r="3" fill="white" /><circle cx="123" cy="96" r="3" fill="white" />' +
+        `<circle cx="77" cy="103" r="1.5" fill="${PINK.hot}" /><circle cx="117" cy="103" r="1.5" fill="${PINK.hot}" />`;
+    case 'cute':
+      return `<path d="M 72 100 Q 80 92 88 100" stroke="${PINK.darkMauve}" stroke-width="3" fill="none" stroke-linecap="round" />` +
+        `<path d="M 112 100 Q 120 92 128 100" stroke="${PINK.darkMauve}" stroke-width="3" fill="none" stroke-linecap="round" />`;
+    case 'sharp':
+      return `<path d="M 72 96 L 88 100 L 88 105 L 72 102 Z" fill="${PINK.darkMauve}" />` +
+        `<path d="M 112 100 L 128 96 L 128 102 L 112 105 Z" fill="${PINK.darkMauve}" />` +
+        `<circle cx="82" cy="100" r="1.5" fill="${PINK.hot}" /><circle cx="118" cy="100" r="1.5" fill="${PINK.hot}" />`;
+    case 'closed':
+      return `<path d="M 72 102 Q 80 96 88 102" stroke="${PINK.darkMauve}" stroke-width="2.5" fill="none" stroke-linecap="round" />` +
+        `<path d="M 112 102 Q 120 96 128 102" stroke="${PINK.darkMauve}" stroke-width="2.5" fill="none" stroke-linecap="round" />`;
+  }
+  return '';
+}
+function star(cx, cy) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const a = (Math.PI / 5) * i - Math.PI / 2;
+    const r = i % 2 === 0 ? 5 : 2;
+    pts.push(`${cx + Math.cos(a) * r},${cy + Math.sin(a) * r}`);
+  }
+  return `<polygon points="${pts.join(' ')}" fill="white" />`;
+}
+function accessory(type) {
+  switch (type) {
+    case 'bow':
+      return `<path d="M 70 56 L 85 65 L 85 72 L 70 80 Z" fill="${PINK.hot}" />` +
+        `<path d="M 130 56 L 115 65 L 115 72 L 130 80 Z" fill="${PINK.hot}" />` +
+        `<circle cx="100" cy="68" r="6" fill="${PINK.mauve}" />`;
+    case 'flower':
+      let s = '<g transform="translate(135 60)">';
+      [0,72,144,216,288].forEach(deg => {
+        s += `<ellipse cx="0" cy="-5" rx="4" ry="6" fill="${PINK.hot}" transform="rotate(${deg})" />`;
+      });
+      s += `<circle r="3" fill="${PINK.cream}" /></g>`;
+      return s;
+    case 'cat-ears':
+      return `<path d="M 65 55 L 75 35 L 85 60 Z" fill="${PINK.deepMauve}" />` +
+        `<path d="M 70 53 L 76 42 L 82 58 Z" fill="${PINK.hot}" />` +
+        `<path d="M 135 55 L 125 35 L 115 60 Z" fill="${PINK.deepMauve}" />` +
+        `<path d="M 130 53 L 124 42 L 118 58 Z" fill="${PINK.hot}" />`;
+    case 'headband':
+      return `<path d="M 58 72 Q 100 60 142 72 L 142 78 Q 100 66 58 78 Z" fill="${PINK.hot}" />`;
+  }
+  return '';
+}
+function outfit(type, color) {
+  const dark = shade(color, -25);
+  switch (type) {
+    case 'sailor':
+      return `<path d="M 40 160 Q 100 150 160 160 L 165 220 L 35 220 Z" fill="${color}" />` +
+        '<path d="M 75 152 L 100 175 L 125 152 L 120 165 L 100 185 L 80 165 Z" fill="white" />' +
+        `<rect x="95" y="175" width="10" height="14" fill="${PINK.hot}" />`;
+    case 'casual':
+      return `<path d="M 45 158 Q 100 152 155 158 L 160 220 L 40 220 Z" fill="${color}" />` +
+        `<circle cx="100" cy="180" r="6" fill="${PINK.cream}" />`;
+    case 'kimono':
+      return `<path d="M 40 160 Q 100 152 160 160 L 168 220 L 32 220 Z" fill="${color}" />` +
+        `<path d="M 100 160 L 90 220 L 100 220 L 110 220 Z" fill="${dark}" />` +
+        `<rect x="78" y="190" width="44" height="8" fill="${PINK.deepMauve}" />`;
+    case 'hoodie':
+      return `<path d="M 40 165 Q 100 155 160 165 L 165 220 L 35 220 Z" fill="${color}" />` +
+        `<path d="M 70 158 Q 100 145 130 158 L 125 175 Q 100 168 75 175 Z" fill="${dark}" />` +
+        `<line x1="100" y1="175" x2="100" y2="200" stroke="${dark}" stroke-width="2" />`;
+    case 'dress':
+      return `<path d="M 60 160 Q 100 155 140 160 L 170 220 L 30 220 Z" fill="${color}" />` +
+        `<path d="M 60 175 Q 100 170 140 175" stroke="${PINK.cream}" stroke-width="2" fill="none" />`;
+  }
+  return '';
+}
+
+function renderAvatar(cfg) {
+  return `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" class="avatar-svg">
+    <defs>
+      <radialGradient id="bg-glow" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" stop-color="${PINK.pastel}" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="${PINK.pastel}" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="${PINK.hot}" stop-opacity="0.6" />
+        <stop offset="100%" stop-color="${PINK.hot}" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="hair-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="${cfg.hairColor}" />
+        <stop offset="100%" stop-color="${shade(cfg.hairColor, -20)}" />
+      </linearGradient>
+    </defs>
+    <circle cx="100" cy="120" r="100" fill="url(#bg-glow)" />
+    ${outfit(cfg.outfit, cfg.outfitColor)}
+    <rect x="88" y="138" width="24" height="20" rx="4" fill="${cfg.skinTone}" />
+    <rect x="88" y="138" width="24" height="6" fill="${shade(cfg.skinTone, -10)}" opacity="0.4" />
+    ${backHair(cfg.hair)}
+    <ellipse cx="100" cy="100" rx="42" ry="48" fill="${cfg.skinTone}" />
+    <ellipse cx="76" cy="112" rx="9" ry="6" fill="url(#cheek)" />
+    <ellipse cx="124" cy="112" rx="9" ry="6" fill="url(#cheek)" />
+    ${eyes(cfg.eyes)}
+    <path d="M 92 122 Q 100 128 108 122" stroke="${PINK.deepMauve}" stroke-width="2" fill="none" stroke-linecap="round" />
+    <path d="M 96 124 Q 100 127 104 124" fill="${PINK.bright}" opacity="0.6" />
+    ${frontHair(cfg.hair)}
+    ${accessory(cfg.accessory)}
+  </svg>`;
+}
+
+// ============== State + flow ==============
+const state = {
+  birthYear: null,
+  countryName: null,
+  avatar: {
+    hair: 'long', hairColor: PINK.hot, eyes: 'sparkle',
+    accessory: 'bow', outfit: 'sailor', skinTone: '#f5cdb0',
+    outfitColor: PINK.bright,
+  },
+};
+
+const HAIR_STYLES = ['short','long','bob','twintails','bun','ponytail'];
+const EYE_STYLES = ['stars','sparkle','cute','sharp','closed'];
+const ACCESSORIES = ['none','bow','flower','cat-ears','headband'];
+const OUTFITS = ['sailor','casual','kimono','hoodie','dress'];
+const HAIR_COLORS = [
+  {name:'Hot Pink',value:PINK.hot},{name:'Rose',value:PINK.rose},
+  {name:'Blush',value:PINK.blush},{name:'Mauve',value:PINK.mauve},
+  {name:'Deep Mauve',value:PINK.deepMauve},
+];
+const SKIN_TONES = [
+  {name:'Porcelain',value:'#fde4d3'},{name:'Fair',value:'#f5cdb0'},
+  {name:'Light',value:'#e8b794'},{name:'Medium',value:'#c89478'},
+  {name:'Tan',value:'#a67253'},{name:'Deep',value:'#7d4e35'},
+];
+
+function showScreen(id) {
+  ['screen-intro','screen-form','screen-result'].forEach(s => {
+    document.getElementById(s).classList.toggle('hidden', s !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function populateCountries() {
+  const sel = document.getElementById('input-country');
+  COUNTRIES.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c.name;
+    opt.textContent = `${c.flag} ${c.name}`;
+    sel.appendChild(opt);
+  });
+}
+
+function checkFormValid() {
+  const y = parseInt(document.getElementById('input-year').value, 10);
+  const c = document.getElementById('input-country').value;
+  const valid = y >= 1960 && y <= new Date().getFullYear() && !!c;
+  document.getElementById('btn-submit').disabled = !valid;
+}
+
+function renderResult() {
+  const year = state.birthYear;
+  const country = COUNTRIES.find(c => c.name === state.countryName);
+  const decade = getDecade(year);
+  const eraAnime = ANIME.filter(a => a.decade === decade)
+    .sort((a,b) => (b.regions[country.region]||b.regions.world||5) - (a.regions[country.region]||a.regions.world||5));
+
+  document.getElementById('result-meta').innerHTML = `<span>${country.flag} ${country.name}</span><span class="dot">·</span><span>born ${year}</span>`;
+  document.getElementById('result-decade').textContent = decadeLabel(decade);
+  document.getElementById('result-sub').textContent = `When you were 8 – 16, these were on TV in ${country.name}.`;
+
+  const grid = document.getElementById('anime-grid');
+  grid.innerHTML = eraAnime.map((a, i) => {
+    const score = a.regions[country.region] || a.regions.world || 5;
+    const hearts = Array.from({length:10}).map((_,j) => `<span class="heart${j<score?' filled':''}">♡</span>`).join('');
+    return `<article class="anime-card" style="animation-delay:${i*60}ms">
+      <div class="anime-rank">${String(i+1).padStart(2,'0')}</div>
+      <div class="anime-body">
+        <h3 class="anime-title">${a.title}</h3>
+        <div class="anime-jp">${a.jp}</div>
+        <div class="anime-meta"><span>${a.year}</span><span class="dot">·</span><span class="hearts">${hearts}</span></div>
+      </div>
+    </article>`;
+  }).join('');
+
+  renderAvatarUI();
+}
+
+function renderAvatarUI() {
+  document.getElementById('avatar-container').innerHTML = renderAvatar(state.avatar);
+
+  const ctrl = document.getElementById('avatar-controls');
+  const chipGroup = (label, options, key) => `
+    <div class="control-group">
+      <div class="control-label">${label}</div>
+      <div class="control-options">
+        ${options.map(o => `<button type="button" class="chip${state.avatar[key]===o?' chip-active':''}" data-key="${key}" data-val="${o}">${o}</button>`).join('')}
+      </div>
+    </div>`;
+  const swatchGroup = (label, options, key) => `
+    <div class="control-group">
+      <div class="control-label">${label}</div>
+      <div class="control-options">
+        ${options.map(o => `<button type="button" class="swatch${state.avatar[key]===o.value?' swatch-active':''}" data-key="${key}" data-val="${o.value}" style="background:${o.value}" title="${o.name}" aria-label="${o.name}"></button>`).join('')}
+      </div>
+    </div>`;
+
+  ctrl.innerHTML =
+    chipGroup('Hair', HAIR_STYLES, 'hair') +
+    swatchGroup('Hair color', HAIR_COLORS, 'hairColor') +
+    chipGroup('Eyes', EYE_STYLES, 'eyes') +
+    chipGroup('Accessory', ACCESSORIES, 'accessory') +
+    chipGroup('Outfit', OUTFITS, 'outfit') +
+    swatchGroup('Outfit color', HAIR_COLORS, 'outfitColor') +
+    swatchGroup('Skin tone', SKIN_TONES, 'skinTone') +
+    '<button class="btn-secondary" id="btn-download">↓ Download avatar</button>';
+
+  ctrl.querySelectorAll('.chip, .swatch').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.avatar[btn.dataset.key] = btn.dataset.val;
+      renderAvatarUI();
+    });
+  });
+  document.getElementById('btn-download').addEventListener('click', downloadAvatar);
+}
+
+function downloadAvatar() {
+  const svg = document.querySelector('.avatar-svg');
+  if (!svg) return;
+  const source = new XMLSerializer().serializeToString(svg);
+  const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'my-anime-avatar.svg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ============== Init ==============
+populateCountries();
+document.getElementById('btn-begin').addEventListener('click', () => showScreen('screen-form'));
+document.getElementById('input-year').addEventListener('input', checkFormValid);
+document.getElementById('input-country').addEventListener('change', checkFormValid);
+document.getElementById('form-main').addEventListener('submit', (e) => {
+  e.preventDefault();
+  state.birthYear = parseInt(document.getElementById('input-year').value, 10);
+  state.countryName = document.getElementById('input-country').value;
+  renderResult();
+  showScreen('screen-result');
+});
+document.getElementById('btn-back').addEventListener('click', () => showScreen('screen-form'));
+</script>
+</body>
+</html>
